@@ -1,0 +1,160 @@
+/* ============================================================
+   SuluSU Voice — Dark Mode
+   Activated via <html data-theme="dark">
+   ============================================================ */
+
+html[data-theme="dark"] {
+    --midnight-indigo: #0B1220;
+    --electric-indigo: #6366F1;
+    --electric-indigo-dark: #4F46E5;
+
+    --bg-soft: #0F172A;
+    --card-bg: #111B2E;
+
+    --text-dark: #E2E8F0;
+    --text-muted: #94A3B8;
+    --border: #1E293B;
+
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+    background-color: var(--bg-soft);
+    color: var(--text-dark);
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6 { color: var(--text-dark); }
+
+/* Cards / panels */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .stat-card {
+    background: var(--card-bg);
+    border-color: var(--border);
+    color: var(--text-dark);
+}
+html[data-theme="dark"] .panel-head {
+    background: var(--card-bg);
+    border-color: var(--border);
+}
+
+/* Tables */
+html[data-theme="dark"] .table-modern thead th {
+    background: #0B1220;
+    color: #94A3B8;
+    border-color: var(--border);
+}
+html[data-theme="dark"] .table-modern tbody td {
+    border-color: var(--border);
+    color: var(--text-dark);
+}
+html[data-theme="dark"] .table-modern tbody tr:hover { background: #172035; }
+
+/* Forms */
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .form-select,
+html[data-theme="dark"] .input-group-text {
+    background-color: #0B1220;
+    color: var(--text-dark);
+    border-color: var(--border);
+}
+html[data-theme="dark"] .form-control::placeholder { color: #64748B; }
+html[data-theme="dark"] .form-control:focus,
+html[data-theme="dark"] .form-select:focus {
+    background-color: #0B1220;
+    color: var(--text-dark);
+}
+
+/* Buttons */
+html[data-theme="dark"] .btn-light {
+    background: #1E293B;
+    border-color: var(--border);
+    color: var(--text-dark);
+}
+html[data-theme="dark"] .btn-light:hover {
+    background: #22304B;
+    color: #fff;
+}
+html[data-theme="dark"] .btn-outline-primary {
+    color: #A5B4FC;
+    border-color: #4F46E5;
+}
+html[data-theme="dark"] .btn-outline-primary:hover {
+    background: #4F46E5;
+    color: #fff;
+}
+
+/* Topbar */
+html[data-theme="dark"] .app-topbar {
+    background: var(--card-bg);
+    border-color: var(--border);
+}
+html[data-theme="dark"] .topbar-toggle:hover,
+html[data-theme="dark"] .topbar-btn:hover,
+html[data-theme="dark"] .topbar-profile:hover {
+    background: #172035;
+}
+html[data-theme="dark"] .topbar-title { color: var(--text-dark); }
+
+/* Dropdowns */
+html[data-theme="dark"] .dropdown-menu {
+    background: var(--card-bg);
+    border-color: var(--border);
+    color: var(--text-dark);
+}
+html[data-theme="dark"] .dropdown-item { color: var(--text-dark); }
+html[data-theme="dark"] .dropdown-item:hover {
+    background: #172035;
+    color: #fff;
+}
+html[data-theme="dark"] .dropdown-divider { border-color: var(--border); }
+
+/* Notification menu */
+html[data-theme="dark"] .notif-menu,
+html[data-theme="dark"] .notif-head,
+html[data-theme="dark"] .notif-foot {
+    background: var(--card-bg);
+    border-color: var(--border);
+}
+html[data-theme="dark"] .notif-item { border-color: var(--border); }
+html[data-theme="dark"] .notif-item:hover { background: #172035; }
+html[data-theme="dark"] .notif-item.unread { background: rgba(99,102,241,.10); }
+
+/* Sidebar stays dark already — just soften hover */
+html[data-theme="dark"] .app-sidebar { background: #0B1220; }
+
+/* Public navbar stays dark */
+
+/* Footer */
+html[data-theme="dark"] .public-footer { background: #0B1220; }
+
+/* Empty states */
+html[data-theme="dark"] .empty-state i { color: #334155; }
+
+/* Modals */
+html[data-theme="dark"] .modal-content {
+    background: var(--card-bg);
+    border-color: var(--border);
+    color: var(--text-dark);
+}
+html[data-theme="dark"] .modal-header,
+html[data-theme="dark"] .modal-footer { border-color: var(--border); }
+
+/* Alerts — keep Bootstrap's default color so they're visible */
+
+/* Table scroll hint */
+html[data-theme="dark"] .table-responsive {
+    background:
+        linear-gradient(to right, var(--card-bg) 30%, rgba(17,27,46,0)),
+        linear-gradient(to right, rgba(17,27,46,0), var(--card-bg) 70%) 100% 0,
+        radial-gradient(farthest-side at 0% 50%, rgba(255,255,255,.06), transparent),
+        radial-gradient(farthest-side at 100% 50%, rgba(255,255,255,.06), transparent) 100% 0;
+    background-repeat: no-repeat;
+    background-size: 40px 100%, 40px 100%, 14px 100%, 14px 100%;
+    background-attachment: local, local, scroll, scroll;
+}

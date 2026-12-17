@@ -1,0 +1,413 @@
+/* ============================================================
+   SuluSU Voice — Responsive Refinements
+   Loaded AFTER all other stylesheets so it can safely override.
+   Breakpoints:
+     XL   ≥ 1200px
+     LG   ≥ 992px
+     MD   ≥ 768px
+     SM   ≥ 576px
+     XS   < 576px
+   ============================================================ */
+
+/* ============================================================
+   1. GLOBAL
+   ============================================================ */
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; }
+
+img, canvas, svg, video { max-width: 100%; height: auto; }
+
+/* Prevent iOS input zoom (only when font-size >= 16px) */
+@media (max-width: 767.98px) {
+    input, select, textarea { font-size: 16px !important; }
+}
+
+/* Longer tap targets for touch devices */
+@media (hover: none) {
+    .btn, .nav-link, .dropdown-item, .form-check-label {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+    }
+    .form-check-label { display: inline; min-height: 0; }
+}
+
+/* ============================================================
+   2. PUBLIC NAVBAR
+   ============================================================ */
+@media (max-width: 991.98px) {
+    .public-navbar { padding: .6rem 0; }
+    .public-navbar .brand-logo { height: 36px; }
+    .public-navbar .brand-title { font-size: .98rem; }
+    .public-navbar .brand-sub   { font-size: .62rem; }
+    .public-navbar .navbar-collapse {
+        margin-top: .9rem;
+        padding: 1rem;
+        background: rgba(0,0,0,.18);
+        border-radius: 12px;
+        max-height: calc(100vh - 90px);
+        overflow-y: auto;
+    }
+    .public-navbar .nav-link {
+        padding: .7rem .9rem !important;
+        border-radius: 8px;
+    }
+    .public-navbar .btn { width: 100%; margin-top: .35rem; justify-content: center; }
+}
+
+@media (max-width: 575.98px) {
+    .public-navbar .brand-logo { height: 32px; }
+    .public-navbar .brand-title { font-size: .9rem; }
+    .public-navbar .brand-sub { font-size: .58rem; }
+}
+
+/* ============================================================
+   3. HERO SECTION
+   ============================================================ */
+@media (max-width: 991.98px) {
+    .hero { padding: 3.75rem 0 4rem; text-align: left; }
+    .hero h1 { font-size: clamp(1.85rem, 6vw, 2.4rem); }
+    .hero .hero-subtitle { font-size: 1rem; }
+    .hero .hero-desc { font-size: .95rem; }
+    .hero-visual { margin-top: 2.25rem; padding: 1.15rem; }
+}
+
+@media (max-width: 575.98px) {
+    .hero { padding: 3rem 0 3.25rem; }
+    .hero h1 { font-size: 1.75rem; line-height: 1.2; }
+    .hero .btn { width: 100%; justify-content: center; }
+    .hero .d-flex.gap-3 { gap: .6rem !important; }
+    .hero-visual .stat-row { padding: .65rem .75rem; gap: .6rem; }
+    .hero-visual .stat-icon { width: 36px; height: 36px; min-width: 36px; font-size: .9rem; }
+    .hero-visual .stat-title { font-size: .86rem; }
+    .hero-visual .stat-desc  { font-size: .72rem; }
+}
+
+/* ============================================================
+   4. GENERIC SECTIONS
+   ============================================================ */
+@media (max-width: 767.98px) {
+    .section { padding: 3.25rem 0; }
+    .section-title { font-size: 1.5rem; }
+    .section-subtitle { font-size: .9rem; margin-bottom: 2rem; }
+    .step-card { padding: 1.5rem 1.15rem; }
+    .about-visual { padding: 1.75rem 1.4rem; }
+    .about-visual h3 { font-size: 1.15rem; }
+}
+
+/* ============================================================
+   5. AUTH PAGES (Login / Register)
+   ============================================================ */
+@media (max-width: 991.98px) {
+    .auth-wrapper { flex-direction: column; }
+    .auth-aside { display: none; }
+    .auth-main {
+        max-height: none;
+        padding: 2rem 1.25rem;
+        align-items: flex-start;
+        min-height: 100vh;
+    }
+    .auth-card { max-width: 100%; margin-top: 1rem; }
+    .auth-card h1 { font-size: 1.5rem; }
+    .auth-card .auth-logo-mobile { display: flex; }
+}
+
+@media (max-width: 575.98px) {
+    .auth-main { padding: 1.5rem 1rem; }
+    .auth-card h1 { font-size: 1.35rem; }
+    .auth-card .auth-subtitle { font-size: .88rem; margin-bottom: 1.35rem; }
+    .auth-card .form-control,
+    .auth-card .form-select { padding: .7rem .9rem; }
+    .btn-auth-primary { padding: .85rem 1rem; }
+    .auth-divider { margin: 1.15rem 0; }
+}
+
+/* ============================================================
+   6. DASHBOARD SHELL — SIDEBAR + TOPBAR
+   ============================================================ */
+@media (max-width: 991.98px) {
+
+    /* Sidebar slides in from the left as overlay */
+    .app-sidebar {
+        width: 268px;
+        min-width: 268px;
+        transform: translateX(-100%);
+        box-shadow: 0 0 40px rgba(15,23,42,.35);
+    }
+    .app-shell.sidebar-open .app-sidebar { transform: translateX(0); }
+
+    .app-main { margin-left: 0 !important; }
+
+    /* Overlay backdrop */
+    .sidebar-overlay.show {
+        display: block;
+        opacity: 1;
+    }
+
+    /* Topbar */
+    .app-topbar {
+        height: 60px;
+        padding: 0 1rem;
+        gap: .5rem;
+    }
+    .topbar-toggle { padding: .45rem .55rem; font-size: 1.1rem; }
+    .topbar-title { font-size: .98rem; }
+    .topbar-breadcrumb { display: none; }
+
+    /* Profile dropdown compresses */
+    .topbar-profile { padding: .25rem .4rem; }
+    .topbar-profile .p-meta { display: none; }
+    .topbar-profile .avatar { width: 34px; height: 34px; }
+
+    /* Notification dropdown */
+    .notif-menu {
+        width: 320px;
+        max-width: calc(100vw - 24px);
+        right: 0 !important;
+    }
+    .notif-menu .notif-head { padding: .75rem .85rem; }
+    .notif-menu .notif-list { max-height: 320px; }
+    .notif-item { padding: .75rem .85rem; }
+}
+
+@media (max-width: 575.98px) {
+    .app-topbar { padding: 0 .75rem; gap: .35rem; }
+    .topbar-title { font-size: .92rem; }
+    .topbar-right { gap: .15rem; }
+    .topbar-btn { width: 36px; height: 36px; font-size: .95rem; }
+    .topbar-profile .avatar { width: 32px; height: 32px; font-size: .78rem; }
+    .topbar-profile .fa-chevron-down { display: none !important; }
+    .notif-menu { width: calc(100vw - 16px); }
+}
+
+/* ============================================================
+   7. DASHBOARD CONTENT
+   ============================================================ */
+@media (max-width: 991.98px) {
+    .app-content { padding: 1.25rem 1.15rem 2.5rem; }
+    .page-header h1 { font-size: 1.3rem; }
+    .page-header p { font-size: .88rem; }
+    .welcome-banner { padding: 1.35rem 1.25rem; border-radius: 14px; }
+    .welcome-banner h2 { font-size: 1.15rem; }
+    .welcome-banner p { font-size: .88rem; }
+    .welcome-banner .btn-quick { width: 100%; justify-content: center; margin-top: .5rem; }
+}
+
+@media (max-width: 575.98px) {
+    .app-content { padding: 1rem .85rem 2rem; }
+    .page-header { margin-bottom: 1.1rem; }
+    .page-header h1 { font-size: 1.15rem; }
+    .page-header p { font-size: .82rem; }
+    .welcome-banner { padding: 1.15rem 1.1rem; }
+    .welcome-banner h2 { font-size: 1.02rem; }
+    .welcome-banner p { font-size: .82rem; }
+}
+
+/* ============================================================
+   8. STAT CARDS
+   ============================================================ */
+@media (max-width: 991.98px) {
+    .stat-card { padding: .95rem 1rem; }
+    .stat-card .sc-icon { width: 44px; height: 44px; min-width: 44px; font-size: 1.05rem; }
+    .stat-card .sc-value { font-size: 1.35rem; }
+    .stat-card .sc-label { font-size: .72rem; }
+}
+
+@media (max-width: 575.98px) {
+    .stat-card { padding: .8rem .85rem; gap: .7rem; }
+    .stat-card .sc-icon { width: 38px; height: 38px; min-width: 38px; font-size: .95rem; border-radius: 10px; }
+    .stat-card .sc-value { font-size: 1.2rem; }
+    .stat-card .sc-label { font-size: .68rem; letter-spacing: .02em; }
+}
+
+/* ============================================================
+   9. PANELS (content cards)
+   ============================================================ */
+@media (max-width: 767.98px) {
+    .panel { border-radius: 12px; }
+    .panel-head { padding: .85rem 1rem; flex-wrap: wrap; gap: .5rem; }
+    .panel-head h3 { font-size: .94rem; }
+    .panel-body { padding: 1rem; }
+    .panel-body.p-0 { padding: 0; }
+}
+
+@media (max-width: 575.98px) {
+    .panel-head { padding: .75rem .85rem; }
+    .panel-head h3 { font-size: .88rem; }
+    .panel-body { padding: .85rem; }
+}
+
+/* ============================================================
+   10. TABLES — Responsive with scroll hint
+   ============================================================ */
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+/* Subtle "scroll right" hint on mobile */
+@media (max-width: 767.98px) {
+    .table-responsive {
+        position: relative;
+        background:
+            linear-gradient(to right, #fff 30%, rgba(255,255,255,0)),
+            linear-gradient(to right, rgba(255,255,255,0), #fff 70%) 100% 0,
+            radial-gradient(farthest-side at 0% 50%, rgba(15,23,42,.12), transparent),
+            radial-gradient(farthest-side at 100% 50%, rgba(15,23,42,.12), transparent) 100% 0;
+        background-repeat: no-repeat;
+        background-size: 40px 100%, 40px 100%, 14px 100%, 14px 100%;
+        background-attachment: local, local, scroll, scroll;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .table-modern { font-size: .82rem; }
+    .table-modern thead th,
+    .table-modern tbody td {
+        padding: .6rem .7rem;
+        white-space: nowrap;
+    }
+    .table-modern td .fw-semibold { font-size: .82rem; }
+    .table-modern .btn-sm { padding: .3rem .5rem; font-size: .74rem; }
+    .ref-link { font-size: .72rem; }
+
+    /* Narrower action cells so more data is visible */
+    .table-modern th:last-child,
+    .table-modern td:last-child { width: 1%; white-space: nowrap; }
+}
+
+/* ============================================================
+   11. FORMS
+   ============================================================ */
+@media (max-width: 767.98px) {
+    .form-label { font-size: .85rem; }
+    .form-control, .form-select { padding: .6rem .8rem; font-size: .92rem; }
+    .input-icon-group .form-control { padding-left: 2.5rem; }
+    .input-icon-group .input-icon { left: .8rem; font-size: .88rem; }
+    .input-icon-group .toggle-password { right: .75rem; font-size: .88rem; }
+
+    /* Filter forms — stack nicely */
+    form.row.g-2 > [class*="col-"] { width: 100%; }
+    form.row.g-3 > [class*="col-"] { width: 100%; }
+
+    /* Prevent description textarea from being cramped */
+    textarea.form-control { min-height: 120px; }
+}
+
+@media (max-width: 575.98px) {
+    .btn { padding: .6rem 1rem; font-size: .9rem; }
+    .btn-lg { padding: .8rem 1.15rem; font-size: .98rem; }
+    .btn-sm { padding: .35rem .7rem; font-size: .78rem; }
+    .d-grid.gap-2 > .btn { width: 100%; }
+}
+
+/* ============================================================
+   12. MODALS
+   ============================================================ */
+@media (max-width: 575.98px) {
+    .modal-dialog {
+        margin: .5rem;
+        max-width: calc(100vw - 1rem);
+    }
+    .modal-content { border-radius: 12px; }
+    .modal-header, .modal-footer { padding: .85rem 1rem; }
+    .modal-body { padding: 1rem; }
+    .modal-title { font-size: 1rem; }
+}
+
+/* ============================================================
+   13. DROPDOWNS
+   ============================================================ */
+@media (max-width: 575.98px) {
+    .dropdown-menu {
+        max-width: calc(100vw - 16px);
+        font-size: .88rem;
+    }
+    .dropdown-item { padding: .55rem .85rem; }
+}
+
+/* ============================================================
+   14. CHARTS
+   ============================================================ */
+@media (max-width: 767.98px) {
+    .panel-body canvas { max-height: 260px; }
+}
+
+/* ============================================================
+   15. CONVERSATION THREADS (complaints/inquiries)
+   ============================================================ */
+@media (max-width: 575.98px) {
+    .d-flex.gap-3.mb-4 > .flex-shrink-0 .rounded-circle,
+    .d-flex.gap-3.mb-4 > .flex-shrink-0 > div {
+        width: 34px !important;
+        height: 34px !important;
+        font-size: .72rem !important;
+    }
+    .d-flex.gap-3.mb-4 .p-3 {
+        padding: .75rem .85rem !important;
+        font-size: .86rem !important;
+    }
+}
+
+/* ============================================================
+   16. TIMELINE (complaint detail)
+   ============================================================ */
+@media (max-width: 575.98px) {
+    .timeline .d-flex.gap-3 .rounded-circle {
+        width: 28px !important;
+        height: 28px !important;
+        font-size: .68rem !important;
+    }
+}
+
+/* ============================================================
+   17. ANNOUNCEMENTS (user view)
+   ============================================================ */
+@media (max-width: 767.98px) {
+    .announcement-item { padding: .85rem 1rem; gap: .75rem; }
+    .announcement-item .a-icon { width: 34px; height: 34px; min-width: 34px; font-size: .85rem; }
+    .announcement-item h5 { font-size: .9rem; }
+    .announcement-item p { font-size: .82rem; }
+}
+
+/* ============================================================
+   18. FOOTER (public)
+   ============================================================ */
+@media (max-width: 767.98px) {
+    .public-footer .py-5 { padding: 2.25rem 0 !important; }
+    .public-footer .row.g-4 { row-gap: 1.5rem !important; }
+    .footer-bottom { padding: .9rem 0; text-align: center; }
+    .footer-bottom .container { gap: .35rem; }
+}
+
+@media (max-width: 575.98px) {
+    .public-footer .row.g-4 > [class*="col-"] { width: 100%; }
+    .public-footer .row.g-4 > [class*="col-6"] { width: 50%; }
+}
+
+/* ============================================================
+   19. PRINT REFINEMENTS
+   ============================================================ */
+@media print {
+    .public-navbar,
+    .app-sidebar,
+    .app-topbar,
+    .sidebar-overlay,
+    .btn,
+    .no-print {
+        display: none !important;
+    }
+    .app-main { margin-left: 0 !important; }
+    .app-content { padding: 0 !important; }
+    .panel { border: 1px solid #ccc !important; box-shadow: none !important; page-break-inside: avoid; }
+}
+
+/* ============================================================
+   20. UTILITY — hide text on very small screens
+   ============================================================ */
+@media (max-width: 380px) {
+    .hide-xxs { display: none !important; }
+    .app-content { padding: .85rem .7rem 1.75rem; }
+    .stat-card .sc-icon { width: 34px; height: 34px; min-width: 34px; font-size: .82rem; }
+    .stat-card .sc-value { font-size: 1.05rem; }
+}

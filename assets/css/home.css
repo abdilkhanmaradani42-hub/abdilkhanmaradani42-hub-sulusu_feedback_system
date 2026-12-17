@@ -1,0 +1,378 @@
+/* ============================================================
+   SuluSU Voice — Public Homepage Styles
+   ============================================================ */
+
+/* ---------- Public Navbar ---------- */
+.public-navbar {
+    background: var(--midnight-indigo);
+    padding: .75rem 0;
+    box-shadow: 0 1px 0 rgba(255,255,255,.05), 0 4px 12px rgba(15,23,42,.08);
+    z-index: 1030;
+}
+.public-navbar .navbar-brand { text-decoration: none; }
+.public-navbar .brand-logo {
+    height: 42px; width: auto;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,.25));
+}
+.public-navbar .brand-title {
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -.01em;
+}
+.public-navbar .brand-sub {
+    color: var(--sidebar-text);
+    font-size: .68rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+.public-navbar .nav-link {
+    color: var(--sidebar-text);
+    font-weight: 500;
+    font-size: .95rem;
+    padding: .5rem .9rem !important;
+    border-radius: 8px;
+    transition: all .15s ease;
+}
+.public-navbar .nav-link:hover,
+.public-navbar .nav-link.active {
+    color: #fff;
+    background: rgba(255,255,255,.08);
+}
+.public-navbar .btn-outline-light {
+    border-color: rgba(255,255,255,.35);
+    color: #fff;
+    border-radius: 8px;
+}
+.public-navbar .btn-outline-light:hover {
+    background: #fff;
+    color: var(--midnight-indigo);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    position: relative;
+    background: linear-gradient(135deg, #172554 0%, #1E3A8A 55%, #4F46E5 100%);
+    color: #fff;
+    padding: 5.5rem 0 6rem;
+    overflow: hidden;
+}
+.hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+        radial-gradient(circle at 85% 15%, rgba(20,184,166,.28), transparent 42%),
+        radial-gradient(circle at 10% 90%, rgba(139,92,246,.22), transparent 40%);
+    pointer-events: none;
+}
+.hero .container { position: relative; z-index: 2; }
+.hero-eyebrow {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.16);
+    color: #E0E7FF;
+    padding: .35rem .9rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+}
+.hero h1 {
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    margin-bottom: .8rem;
+}
+.hero h1 .accent { color: var(--modern-teal); }
+.hero .hero-subtitle {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #DBEAFE;
+    margin-bottom: 1rem;
+}
+.hero .hero-desc {
+    color: #CBD5E1;
+    font-size: 1rem;
+    max-width: 560px;
+    margin-bottom: 1.8rem;
+}
+.hero .btn-hero-primary {
+    background: var(--modern-teal);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    padding: .75rem 1.6rem;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(20,184,166,.35);
+}
+.hero .btn-hero-primary:hover {
+    background: #0F9488; color: #fff;
+    transform: translateY(-2px);
+}
+.hero .btn-hero-secondary {
+    background: rgba(255,255,255,.08);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.25);
+    padding: .75rem 1.6rem;
+    border-radius: 10px;
+    font-weight: 600;
+}
+.hero .btn-hero-secondary:hover {
+    background: rgba(255,255,255,.16);
+    color: #fff;
+}
+
+/* Hero illustration card */
+.hero-visual {
+    position: relative;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 20px;
+    padding: 1.4rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+.hero-visual .stat-row {
+    display: flex; align-items: center; gap: .85rem;
+    padding: .85rem 1rem;
+    background: rgba(255,255,255,.06);
+    border-radius: 12px;
+    margin-bottom: .6rem;
+    border: 1px solid rgba(255,255,255,.08);
+}
+.hero-visual .stat-row:last-child { margin-bottom: 0; }
+.hero-visual .stat-icon {
+    width: 42px; height: 42px; min-width: 42px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+.hero-visual .icon-teal    { background: rgba(20,184,166,.18); color: #5EEAD4; }
+.hero-visual .icon-indigo  { background: rgba(79,70,229,.25); color: #C7D2FE; }
+.hero-visual .icon-violet  { background: rgba(139,92,246,.22); color: #DDD6FE; }
+.hero-visual .stat-title { color: #fff; font-weight: 600; font-size: .92rem; margin: 0; }
+.hero-visual .stat-desc  { color: #94A3B8; font-size: .78rem; margin: 0; }
+
+/* ---------- Section base ---------- */
+.section { padding: 5rem 0; }
+.section-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    letter-spacing: -.015em;
+    margin-bottom: .6rem;
+}
+.section-subtitle {
+    color: var(--text-muted);
+    max-width: 620px;
+    margin: 0 auto 2.6rem;
+}
+.section-eyebrow {
+    display: inline-block;
+    color: var(--electric-indigo);
+    font-weight: 700;
+    font-size: .78rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: .6rem;
+}
+
+/* ---------- How It Works ---------- */
+.step-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    height: 100%;
+    text-align: center;
+    transition: all .25s ease;
+}
+.step-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(79,70,229,.35);
+    box-shadow: 0 12px 30px rgba(15,23,42,.08);
+}
+.step-number {
+    font-family: 'Poppins', sans-serif;
+    color: var(--electric-indigo);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+.step-icon {
+    width: 62px; height: 62px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 16px;
+    font-size: 1.5rem;
+    margin: 0 auto 1.1rem;
+}
+.step-icon.i-indigo { background: rgba(79,70,229,.10); color: var(--electric-indigo); }
+.step-icon.i-teal   { background: rgba(20,184,166,.10); color: var(--modern-teal); }
+.step-icon.i-violet { background: rgba(139,92,246,.10); color: var(--soft-violet); }
+.step-icon.i-info   { background: rgba(59,130,246,.10); color: var(--info); }
+.step-card h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: .5rem;
+}
+.step-card p {
+    color: var(--text-muted);
+    font-size: .92rem;
+    margin: 0;
+}
+
+/* ---------- Why Use ---------- */
+.why-section { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.why-card {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.5rem;
+    border-radius: 14px;
+    height: 100%;
+    transition: background .2s ease;
+}
+.why-card:hover { background: var(--bg-soft); }
+.why-icon {
+    width: 46px; height: 46px; min-width: 46px;
+    border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+}
+.why-icon.i-teal    { background: rgba(20,184,166,.12); color: var(--modern-teal); }
+.why-icon.i-indigo  { background: rgba(79,70,229,.12); color: var(--electric-indigo); }
+.why-icon.i-violet  { background: rgba(139,92,246,.12); color: var(--soft-violet); }
+.why-icon.i-success { background: rgba(16,185,129,.12); color: var(--success); }
+.why-icon.i-warning { background: rgba(245,158,11,.12); color: var(--warning); }
+.why-icon.i-info    { background: rgba(59,130,246,.12); color: var(--info); }
+.why-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: .3rem;
+}
+.why-card p {
+    color: var(--text-muted);
+    font-size: .9rem;
+    margin: 0;
+}
+
+/* ---------- Categories ---------- */
+.category-chip {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: .55rem 1rem;
+    border-radius: 999px;
+    font-size: .88rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin: 0 .4rem .6rem 0;
+    transition: all .18s ease;
+}
+.category-chip:hover {
+    border-color: var(--electric-indigo);
+    color: var(--electric-indigo);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(79,70,229,.12);
+}
+.category-chip i { color: var(--electric-indigo); font-size: .82rem; }
+
+/* ---------- About ---------- */
+.about-visual {
+    background: linear-gradient(135deg, #172554 0%, #4F46E5 100%);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(23,37,84,.22);
+}
+.about-visual::after {
+    content: "";
+    position: absolute; width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(20,184,166,.4), transparent 70%);
+    top: -60px; right: -60px;
+}
+.about-visual h3 { color: #fff; font-family: 'Poppins', sans-serif; font-weight: 700; margin-bottom: 1rem; }
+.about-visual p { color: #CBD5E1; font-size: .95rem; margin-bottom: 1rem; }
+.about-visual .pill {
+    display: inline-flex; align-items: center; gap: .45rem;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.15);
+    padding: .35rem .85rem;
+    border-radius: 999px;
+    font-size: .78rem;
+    margin: 0 .35rem .35rem 0;
+}
+.about-content p { color: var(--text-muted); font-size: .98rem; }
+
+/* ---------- Footer ---------- */
+.public-footer {
+    background: var(--midnight-indigo);
+    color: #CBD5E1;
+}
+.footer-logo { height: 40px; width: auto; }
+.footer-brand {
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+}
+.footer-sub { color: #94A3B8; font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; }
+.footer-heading {
+    color: #fff;
+    font-size: .82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 1rem;
+}
+.footer-text { color: #94A3B8; font-size: .9rem; line-height: 1.7; }
+.footer-links li { margin-bottom: .5rem; }
+.footer-links a {
+    color: #CBD5E1;
+    font-size: .9rem;
+    transition: color .15s ease;
+}
+.footer-links a:hover { color: var(--modern-teal); }
+.footer-links li { color: #CBD5E1; font-size: .9rem; }
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 1.1rem 0;
+    color: #94A3B8;
+}
+.footer-tagline {
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    font-size: .72rem;
+    color: var(--modern-teal);
+    font-weight: 600;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) {
+    .public-navbar .navbar-collapse {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: rgba(0,0,0,.15);
+        border-radius: 12px;
+    }
+    .public-navbar .btn { width: 100%; margin-top: .35rem; }
+}
+@media (max-width: 767.98px) {
+    .hero { padding: 3.5rem 0 4rem; }
+    .hero-visual { margin-top: 2.2rem; }
+    .section { padding: 3.5rem 0; }
+}
+/* SuluSU logo: transparent PNG prevents the old white image box. */
+.public-navbar .brand-logo {
+    object-fit: contain;
+    object-position: center;
+    flex: 0 0 auto;
+}
